@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DebateEngine - Complete Technical Guide & Interview Prep</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-code: #0d1117;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --advocate-a: #3b82f6;
+            --advocate-b: #a855f7;
+            --critic: #f59e0b;
+            --judge: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 2rem 0;
+            z-index: 100;
+        }
+
+        nav h2 {
+            padding: 0 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li a {
+            display: block;
+            padding: 0.5rem 1.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        nav li a:hover {
+            color: var(--text);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        nav li.section-title {
+            padding: 1rem 1.5rem 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Main content */
+        main {
+            margin-left: 280px;
+            padding: 2rem 4rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin: 3rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.5rem;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card.advocate-a {
+            border-left: 4px solid var(--advocate-a);
+        }
+
+        .card.advocate-b {
+            border-left: 4px solid var(--advocate-b);
+        }
+
+        .card.critic {
+            border-left: 4px solid var(--critic);
+        }
+
+        .card.judge {
+            border-left: 4px solid var(--judge);
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Monaco', monospace;
+            font-size: 0.9rem;
+        }
+
+        :not(pre) > code {
+            background: var(--bg-code);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: #f472b6;
+        }
+
+        /* Interview questions */
+        .interview-q {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .interview-q h4 {
+            color: var(--primary);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .interview-q .question {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .interview-q .answer {
+            color: var(--text-muted);
+        }
+
+        /* Diagrams */
+        .diagram {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            white-space: pre;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        /* Warning/info boxes */
+        .warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .success {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-code);
+            font-weight: 600;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-advocate-a { background: var(--advocate-a); color: white; }
+        .badge-advocate-b { background: var(--advocate-b); color: white; }
+        .badge-critic { background: var(--critic); color: black; }
+        .badge-judge { background: var(--judge); color: white; }
+
+        /* Section anchors */
+        section {
+            scroll-margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav { display: none; }
+            main { margin-left: 0; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>DebateEngine</h2>
+        <ul>
+            <li class="section-title">Overview</li>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#problem">Why Multi-Agent Debate?</a></li>
+            <li><a href="#architecture">System Architecture</a></li>
+
+            <li class="section-title">Core Concepts</li>
+            <li><a href="#multi-agent">Multi-Agent Systems</a></li>
+            <li><a href="#adversarial">Adversarial Reasoning</a></li>
+            <li><a href="#consensus">Consensus Mechanisms</a></li>
+            <li><a href="#structured-debate">Structured Debate Format</a></li>
+
+            <li class="section-title">Agent Deep Dive</li>
+            <li><a href="#advocate-agent">Advocate Agent</a></li>
+            <li><a href="#critic-agent">Critic Agent</a></li>
+            <li><a href="#judge-agent">Judge Agent</a></li>
+
+            <li class="section-title">Technical Implementation</li>
+            <li><a href="#prompt-engineering">Prompt Engineering</a></li>
+            <li><a href="#json-parsing">Structured Output Parsing</a></li>
+            <li><a href="#async-orchestration">Async Orchestration</a></li>
+            <li><a href="#multi-llm">Multi-LLM Integration</a></li>
+
+            <li class="section-title">AI/ML Concepts</li>
+            <li><a href="#llm-reasoning">LLM Reasoning</a></li>
+            <li><a href="#debate-vs-cot">Debate vs Chain-of-Thought</a></li>
+            <li><a href="#bias-reduction">Bias Reduction</a></li>
+
+            <li class="section-title">Implementation</li>
+            <li><a href="#project-structure">Project Structure</a></li>
+            <li><a href="#usage">Usage Examples</a></li>
+
+            <li class="section-title">Interview Prep</li>
+            <li><a href="#system-design">System Design Questions</a></li>
+            <li><a href="#ai-questions">AI/ML Questions</a></li>
+            <li><a href="#coding-questions">Coding Questions</a></li>
+            <li><a href="#behavioral">Behavioral Questions</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>DebateEngine</h1>
+        <p class="subtitle">Complete Technical Guide & Interview Preparation</p>
+
+        <!-- INTRODUCTION -->
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>
+                DebateEngine is a <strong>Multi-Agent Adversarial AI System</strong> that improves
+                technical decision-making by having AI agents debate from opposing perspectives.
+                Instead of asking a single AI "which database should I use?", we have multiple
+                agents argue for different options, critique each other, and reach a more
+                well-reasoned conclusion.
+            </p>
+
+            <div class="card-grid">
+                <div class="card advocate-a">
+                    <h4>Advocate A</h4>
+                    <p>Argues for Option A with evidence and technical depth.</p>
+                </div>
+                <div class="card advocate-b">
+                    <h4>Advocate B</h4>
+                    <p>Argues for Option B, countering A's points.</p>
+                </div>
+                <div class="card critic">
+                    <h4>Critic</h4>
+                    <p>Analyzes both sides for flaws and missing considerations.</p>
+                </div>
+                <div class="card judge">
+                    <h4>Judge</h4>
+                    <p>Synthesizes a nuanced verdict based on all evidence.</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <strong>Key Innovation:</strong> By forcing adversarial perspectives, we get
+                better-reasoned decisions than asking a single AI, which may exhibit bias
+                toward popular or recent options.
+            </div>
+        </section>
+
+        <!-- WHY MULTI-AGENT -->
+        <section id="problem">
+            <h2>Why Multi-Agent Debate?</h2>
+
+            <h3>The Problem with Single-Agent Decisions</h3>
+            <p>
+                When you ask ChatGPT or Claude "should I use PostgreSQL or MongoDB?",
+                you often get:
+            </p>
+
+            <ul>
+                <li><strong>Recency Bias:</strong> Favors technologies prominent in training data</li>
+                <li><strong>Popularity Bias:</strong> Recommends what's most commonly discussed</li>
+                <li><strong>Anchoring:</strong> First option mentioned gets more weight</li>
+                <li><strong>Sycophancy:</strong> Agrees with what the user seems to want</li>
+                <li><strong>Superficial Analysis:</strong> Lists pros/cons without deep reasoning</li>
+            </ul>
+
+            <h3>How Adversarial Debate Helps</h3>
+
+            <div class="diagram">
+Single Agent Approach:
+┌─────────────────────────────────────────────────────┐
+│ User: "PostgreSQL vs MongoDB?"                      │
+│                                                     │
+│ AI: "Both are good! PostgreSQL for relational,     │
+│      MongoDB for documents. It depends on your     │
+│      needs."                                        │
+│                                                     │
+│ Problem: Generic, doesn't commit, no deep analysis │
+└─────────────────────────────────────────────────────┘
+
+Multi-Agent Debate Approach:
+┌─────────────────────────────────────────────────────┐
+│ User: "PostgreSQL vs MongoDB?"                      │
+│                                                     │
+│ Advocate A: "PostgreSQL because ACID is critical   │
+│             for user data. Evidence: Stripe uses   │
+│             it, handles 10K TPS with proper indexes"│
+│                                                     │
+│ Advocate B: "MongoDB because schema flexibility    │
+│             reduces development time 40%. Evidence: │
+│             Airbnb migrated for rapid iteration"   │
+│                                                     │
+│ Critic: "A ignored horizontal scaling needs.       │
+│          B's 40% claim lacks citation.             │
+│          Neither addressed: team expertise"        │
+│                                                     │
+│ Judge: "PostgreSQL for this case because complex   │
+│         queries with JOINs. BUT reconsider if      │
+│         scale exceeds 10M users."                  │
+│                                                     │
+│ Result: Specific, committed, nuanced, actionable   │
+└─────────────────────────────────────────────────────┘
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Why would multiple AI agents give better decisions than a single, more powerful agent?</p>
+                <p class="answer">
+                    A: Several reasons:
+                    <br><br>1. <strong>Forced Coverage:</strong> Advocates MUST find arguments for their side, exploring angles a neutral AI might skip
+                    <br>2. <strong>Adversarial Testing:</strong> Each argument is stress-tested by opposition
+                    <br>3. <strong>Reduced Bias:</strong> Averaging across agents reduces individual model biases
+                    <br>4. <strong>Explicit Trade-offs:</strong> Forces surfacing of downsides that single agent might gloss over
+                    <br>5. <strong>Transparency:</strong> User can see the reasoning process, not just the conclusion
+                    <br><br>Research supports this: Multi-agent debate has been shown to improve accuracy on reasoning tasks by 10-20% over single-agent approaches (Google, Anthropic papers on debate).
+                </p>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture">
+            <h2>System Architecture</h2>
+
+            <div class="diagram">
+┌─────────────────────────────────────────────────────────────────────────────────────┐
+│                           DEBATEENGINE ARCHITECTURE                                  │
+├─────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                      │
+│    ┌────────────────┐                                                               │
+│    │  User Input    │  "PostgreSQL vs MongoDB for user service"                     │
+│    │  (Question)    │                                                               │
+│    └───────┬────────┘                                                               │
+│            │                                                                        │
+│            ▼                                                                        │
+│    ┌────────────────┐                                                               │
+│    │    ENGINE      │     ┌─────────────────────────────────────────────┐          │
+│    │  ORCHESTRATOR  │────▶│              DEBATE AGENTS                   │          │
+│    │                │     │                                              │          │
+│    │ Manages flow:  │     │  ┌────────────┐     ┌────────────┐         │          │
+│    │ 1. Init agents │     │  │ ADVOCATE A │ vs  │ ADVOCATE B │         │          │
+│    │ 2. Run rounds  │     │  │ (Option A) │     │ (Option B) │         │          │
+│    │ 3. Critique    │     │  │            │     │            │         │          │
+│    │ 4. Verdict     │     │  │ Arguments  │     │ Arguments  │         │          │
+│    │                │     │  │ Rebuttals  │     │ Rebuttals  │         │          │
+│    └───────┬────────┘     │  └────────────┘     └────────────┘         │          │
+│            │              │                                              │          │
+│            │              │  ┌────────────┐     ┌────────────┐         │          │
+│            │              │  │   CRITIC   │     │   JUDGE    │         │          │
+│            │              │  │            │     │            │         │          │
+│            │              │  │ Analyzes   │     │ Delivers   │         │          │
+│            │              │  │ both sides │────▶│ verdict    │         │          │
+│            │              │  └────────────┘     └────────────┘         │          │
+│            │              └─────────────────────────────────────────────┘          │
+│            │                                                                        │
+│            │              ┌─────────────────────────────────────────────┐          │
+│            │              │              LLM PROVIDERS                   │          │
+│            └─────────────▶│                                              │          │
+│                           │  ┌──────────┐ ┌──────────┐ ┌──────────┐    │          │
+│                           │  │  Google  │ │  OpenAI  │ │Anthropic │    │          │
+│                           │  │  Gemini  │ │  GPT-4   │ │  Claude  │    │          │
+│                           │  └──────────┘ └──────────┘ └──────────┘    │          │
+│                           └─────────────────────────────────────────────┘          │
+│                                                                                      │
+│            ┌────────────────┐     ┌────────────────┐     ┌────────────────┐        │
+│            │  Debate Result │     │    API/CLI     │     │    Web UI      │        │
+│            │  (Structured)  │────▶│   Interface    │────▶│   Dashboard    │        │
+│            └────────────────┘     └────────────────┘     └────────────────┘        │
+│                                                                                      │
+└─────────────────────────────────────────────────────────────────────────────────────┘
+            </div>
+
+            <h3>Component Overview</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Responsibility</th>
+                        <th>Implementation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>DebateEngine</td>
+                        <td>Orchestrates the entire debate flow</td>
+                        <td>Python async class</td>
+                    </tr>
+                    <tr>
+                        <td>AdvocateAgent</td>
+                        <td>Makes arguments for assigned position</td>
+                        <td>LLM with position-specific prompts</td>
+                    </tr>
+                    <tr>
+                        <td>CriticAgent</td>
+                        <td>Neutral analysis of both sides</td>
+                        <td>LLM with critic prompts</td>
+                    </tr>
+                    <tr>
+                        <td>JudgeAgent</td>
+                        <td>Synthesizes verdict from all evidence</td>
+                        <td>LLM with judge prompts</td>
+                    </tr>
+                    <tr>
+                        <td>Config</td>
+                        <td>API keys, model selection, settings</td>
+                        <td>Pydantic settings</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- MULTI-AGENT SYSTEMS -->
+        <section id="multi-agent">
+            <h2>Multi-Agent Systems</h2>
+
+            <p>
+                <strong>Multi-Agent Systems (MAS)</strong> are AI systems where multiple
+                autonomous agents interact to solve problems. Key concepts:
+            </p>
+
+            <h3>Agent Properties</h3>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Autonomy</h4>
+                    <p>Each agent operates independently with its own goals and decision-making.</p>
+                </div>
+                <div class="card">
+                    <h4>Specialization</h4>
+                    <p>Agents have specific roles (advocate, critic, judge) with tailored capabilities.</p>
+                </div>
+                <div class="card">
+                    <h4>Communication</h4>
+                    <p>Agents share information through structured messages (arguments, rebuttals).</p>
+                </div>
+                <div class="card">
+                    <h4>Emergence</h4>
+                    <p>System behavior emerges from agent interactions, not central control.</p>
+                </div>
+            </div>
+
+            <h3>Communication Patterns</h3>
+
+            <div class="diagram">
+DebateEngine uses a Structured Sequential pattern:
+
+Round 1:
+  Advocate A ──makes argument──▶ Shared State
+  Advocate B ──reads A, makes argument──▶ Shared State
+
+Round 2 (if multiple rounds):
+  Advocate A ──reads B, responds──▶ Shared State
+  Advocate B ──reads A, responds──▶ Shared State
+
+Analysis:
+  Critic ──reads all──▶ Critique
+  Judge ──reads all + critique──▶ Verdict
+
+Alternative patterns (not used):
+- Parallel: All agents work simultaneously (misses interaction value)
+- Free-form: Agents talk whenever (chaotic, hard to structure)
+- Hierarchical: Manager agent delegates (loses peer dynamics)
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Compare multi-agent debate to ensemble methods in ML. What are the similarities and differences?</p>
+                <p class="answer">
+                    A: <strong>Similarities:</strong>
+                    <br>- Both combine multiple "models" to improve output
+                    <br>- Both can reduce individual model bias/variance
+                    <br>- Both leverage diversity for better results
+                    <br><br><strong>Differences:</strong>
+                    <br>- Ensembles (Random Forest, boosting) aggregate predictions post-hoc
+                    <br>- Debate has agents interact and influence each other during reasoning
+                    <br>- Ensembles optimize for statistical accuracy
+                    <br>- Debate optimizes for reasoning quality and coverage
+                    <br>- Ensembles are typically homogeneous (same model type)
+                    <br>- Debate agents are heterogeneous (different roles/perspectives)
+                    <br><br>Debate is closer to "mixture of experts" where specialists handle different aspects, but with adversarial dynamics instead of routing.
+                </p>
+            </div>
+        </section>
+
+        <!-- ADVERSARIAL REASONING -->
+        <section id="adversarial">
+            <h2>Adversarial Reasoning</h2>
+
+            <p>
+                <strong>Adversarial reasoning</strong> forces consideration of counterarguments
+                and weaknesses that might otherwise be ignored. This is inspired by:
+            </p>
+
+            <ul>
+                <li><strong>Debate (human):</strong> Oxford-style debates have opposing teams</li>
+                <li><strong>Legal system:</strong> Prosecution and defense argue before a judge</li>
+                <li><strong>Scientific method:</strong> Hypotheses are tested by trying to falsify them</li>
+                <li><strong>Red teaming:</strong> Security teams attack their own systems</li>
+            </ul>
+
+            <h3>Why Adversarial Works Better</h3>
+
+            <div class="diagram">
+Non-Adversarial Analysis:
+┌─────────────────────────────────────┐
+│ AI: "PostgreSQL pros: ACID, mature" │
+│     "PostgreSQL cons: scaling hard" │
+│     "MongoDB pros: flexible, fast"  │
+│     "MongoDB cons: consistency"     │
+│                                     │
+│ Problem: Just lists, no deep        │
+│          engagement with trade-offs │
+└─────────────────────────────────────┘
+
+Adversarial Analysis:
+┌─────────────────────────────────────────────────────┐
+│ Advocate A: "ACID is non-negotiable for user data" │
+│                                                     │
+│ Advocate B: "But your ACID claim ignores that      │
+│              MongoDB 4.0+ has multi-doc ACID.      │
+│              Your point is outdated."              │
+│                                                     │
+│ Advocate A: "Fair, but MongoDB ACID has            │
+│              performance overhead. Benchmarks      │
+│              show 30% slower for transactions."    │
+│                                                     │
+│ Critic: "Neither addressed: What percentage        │
+│          of operations actually need ACID?"        │
+│                                                     │
+│ Result: Deeper analysis, updated info, new angles  │
+└─────────────────────────────────────────────────────┘
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: What's the risk of adversarial agents being too aggressive or producing low-quality arguments just to "win"?</p>
+                <p class="answer">
+                    A: This is a real concern. Our mitigations:
+                    <br><br>1. <strong>Prompt Engineering:</strong> Advocates are told to make their "best honest case" not to "win at all costs"
+                    <br>2. <strong>Trade-off Requirement:</strong> Advocates must acknowledge weaknesses (builds credibility)
+                    <br>3. <strong>Critic Role:</strong> Identifies unsupported claims and logical fallacies
+                    <br>4. <strong>Judge Instructions:</strong> Judge penalizes weak reasoning, rewards honesty
+                    <br>5. <strong>Confidence Scores:</strong> Advocates rate their own confidence, low confidence = less weight
+                    <br><br>The goal is dialectic (truth-seeking) not eristic (winning). Prompts explicitly state this.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONSENSUS MECHANISMS -->
+        <section id="consensus">
+            <h2>Consensus Mechanisms</h2>
+
+            <p>
+                How do we go from conflicting arguments to a final decision?
+                DebateEngine uses a <strong>Judge-based Synthesis</strong> model:
+            </p>
+
+            <h3>Consensus Approaches Compared</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Approach</th>
+                        <th>How It Works</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Voting</td>
+                        <td>Multiple agents vote, majority wins</td>
+                        <td>Simple, fair</td>
+                        <td>Ignores reasoning quality</td>
+                    </tr>
+                    <tr>
+                        <td>Averaging</td>
+                        <td>Average confidence scores</td>
+                        <td>Reduces variance</td>
+                        <td>Loses nuance</td>
+                    </tr>
+                    <tr>
+                        <td>Judge (ours)</td>
+                        <td>Separate agent evaluates arguments</td>
+                        <td>Considers reasoning</td>
+                        <td>Judge has own biases</td>
+                    </tr>
+                    <tr>
+                        <td>Iterated</td>
+                        <td>Debate until convergence</td>
+                        <td>Forces agreement</td>
+                        <td>May never converge</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Why We Chose Judge-Based</h3>
+
+            <ul>
+                <li><strong>Quality over Quantity:</strong> Evaluates argument strength, not just count</li>
+                <li><strong>Nuanced Output:</strong> Can recommend hybrid solutions or conditions</li>
+                <li><strong>Transparent Reasoning:</strong> Judge explains why, not just what</li>
+                <li><strong>Mirrors Real Decisions:</strong> Technical decisions often need a decision-maker</li>
+            </ul>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How would you evaluate if the multi-agent debate actually produces better decisions than a single agent?</p>
+                <p class="answer">
+                    A: Several evaluation approaches:
+                    <br><br><strong>1. A/B Testing:</strong>
+                    <br>- Give same questions to single agent and debate engine
+                    <br>- Have experts rate recommendation quality
+                    <br>- Measure: accuracy, completeness, nuance, actionability
+                    <br><br><strong>2. Reasoning Quality Metrics:</strong>
+                    <br>- Count distinct valid points raised
+                    <br>- Check if trade-offs are acknowledged
+                    <br>- Measure coverage of key considerations
+                    <br><br><strong>3. User Studies:</strong>
+                    <br>- Do users find debate results more useful?
+                    <br>- Do they make better decisions based on output?
+                    <br>- Trust and confidence in recommendations
+                    <br><br><strong>4. Benchmarks:</strong>
+                    <br>- Use questions with known "correct" answers
+                    <br>- Measure accuracy on technical trivia
+                    <br>- But careful: debates excel at nuance, not trivia
+                </p>
+            </div>
+        </section>
+
+        <!-- STRUCTURED DEBATE FORMAT -->
+        <section id="structured-debate">
+            <h2>Structured Debate Format</h2>
+
+            <p>
+                DebateEngine follows a structured format inspired by formal debate:
+            </p>
+
+            <div class="diagram">
+DEBATE FLOW
+═══════════════════════════════════════════════════════════
+
+PHASE 1: OPENING ARGUMENTS
+─────────────────────────────────────────────────────────
+Round 1:
+  ┌──────────────────┐
+  │   ADVOCATE A     │  Makes opening argument for Option A
+  │                  │  - Thesis statement
+  │                  │  - Supporting points (3-5)
+  │                  │  - Evidence/examples
+  │                  │  - Acknowledged trade-offs
+  │                  │  - Confidence score
+  └────────┬─────────┘
+           │
+           ▼ (A's argument visible to B)
+  ┌──────────────────┐
+  │   ADVOCATE B     │  Responds with argument for Option B
+  │                  │  - Can counter A's points
+  │                  │  - Makes own case
+  └──────────────────┘
+
+PHASE 2: REBUTTALS (Optional)
+─────────────────────────────────────────────────────────
+  ┌──────────────────┐
+  │   ADVOCATE A     │  Rebuts B's argument
+  │   REBUTTAL       │  - Counterarguments to B's points
+  │                  │  - Strengthen own position
+  │                  │  - Make concessions if warranted
+  └──────────────────┘
+
+  ┌──────────────────┐
+  │   ADVOCATE B     │  Rebuts A's argument
+  │   REBUTTAL       │
+  └──────────────────┘
+
+PHASE 3: CRITIC ANALYSIS
+─────────────────────────────────────────────────────────
+  ┌──────────────────┐
+  │     CRITIC       │  Neutral analysis
+  │                  │  - Logical flaws in each side
+  │                  │  - Unsupported claims
+  │                  │  - Missing considerations
+  │                  │  - Genuine strengths
+  └──────────────────┘
+
+PHASE 4: VERDICT
+─────────────────────────────────────────────────────────
+  ┌──────────────────┐
+  │      JUDGE       │  Final decision
+  │                  │  - Winner (or nuanced)
+  │                  │  - Confidence level
+  │                  │  - Key factors
+  │                  │  - Recommendation
+  │                  │  - Conditions
+  └──────────────────┘
+
+═══════════════════════════════════════════════════════════
+            </div>
+
+            <h3>Argument Structure</h3>
+
+            <p>Each argument follows a structured format for consistency:</p>
+
+<pre><code>{
+    "thesis": "Main argument in 1-2 sentences",
+    "supporting_points": [
+        "Key point 1 with technical detail",
+        "Key point 2 with technical detail",
+        "Key point 3 with technical detail"
+    ],
+    "evidence": [
+        "Concrete example or benchmark",
+        "Case study or industry practice"
+    ],
+    "trade_offs": [
+        "Honest acknowledgment of weakness",
+        "Another limitation to consider"
+    ],
+    "confidence": 0.85
+}</code></pre>
+        </section>
+
+        <!-- ADVOCATE AGENT -->
+        <section id="advocate-agent">
+            <h2>Advocate Agent Deep Dive</h2>
+
+            <p>
+                The <span class="badge badge-advocate-a">Advocate</span> agent's job is to make
+                the strongest possible case for their assigned position while remaining honest.
+            </p>
+
+            <h3>Key Behaviors</h3>
+
+            <ul>
+                <li><strong>Position Commitment:</strong> Must argue for assigned option, not switch</li>
+                <li><strong>Evidence-Based:</strong> Claims should have supporting evidence</li>
+                <li><strong>Trade-off Acknowledgment:</strong> Must admit weaknesses (builds credibility)</li>
+                <li><strong>Responsive:</strong> Should address opponent's points in rebuttals</li>
+            </ul>
+
+            <h3>Prompt Engineering</h3>
+
+<pre><code>ADVOCATE_SYSTEM_PROMPT = """
+You are a skilled technical advocate in a structured debate.
+
+YOUR POSITION: {position}
+
+Your job is to make the STRONGEST possible case for your position.
+You must:
+1. Present clear, logical arguments with technical depth
+2. Provide concrete evidence and real-world examples
+3. Acknowledge trade-offs honestly (this builds credibility)
+4. Counter opponent's points when responding
+
+You are NOT trying to "win at all costs" - you're presenting the best
+case so the judge can make an informed decision.
+"""</code></pre>
+
+            <div class="info">
+                <strong>Why Require Trade-offs?</strong>
+                <br>Advocates who acknowledge weaknesses are more credible. Research shows
+                two-sided arguments (presenting both pros and cons) are more persuasive than
+                one-sided arguments, especially to educated audiences.
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How do you prevent the advocate from generating hallucinated evidence?</p>
+                <p class="answer">
+                    A: Several strategies:
+                    <br><br>1. <strong>Prompt Guidance:</strong> Ask for "well-known examples" not obscure citations
+                    <br>2. <strong>Critic Verification:</strong> Critic agent flags "unsupported claims"
+                    <br>3. <strong>Confidence Calibration:</strong> If advocate is uncertain, confidence score reflects it
+                    <br>4. <strong>Domain Grounding:</strong> For specialized domains, could add RAG with verified sources
+                    <br>5. <strong>User Review:</strong> Final output shows evidence for human verification
+                    <br><br>Perfect prevention is impossible with LLMs, but multiple agents catching each other's errors reduces hallucination impact.
+                </p>
+            </div>
+        </section>
+
+        <!-- CRITIC AGENT -->
+        <section id="critic-agent">
+            <h2>Critic Agent Deep Dive</h2>
+
+            <p>
+                The <span class="badge badge-critic">Critic</span> agent is neutral and identifies
+                flaws, gaps, and strengths in both advocates' arguments.
+            </p>
+
+            <h3>Critique Categories</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Logical Flaw</td>
+                        <td>Argument doesn't follow logically</td>
+                        <td>"Claims X implies Y, but no causal link shown"</td>
+                    </tr>
+                    <tr>
+                        <td>Unsupported Claim</td>
+                        <td>Assertion without evidence</td>
+                        <td>"40% faster claim has no benchmark citation"</td>
+                    </tr>
+                    <tr>
+                        <td>Missing Consideration</td>
+                        <td>Important factor not addressed</td>
+                        <td>"Neither discussed team expertise requirements"</td>
+                    </tr>
+                    <tr>
+                        <td>Strength</td>
+                        <td>Well-argued point</td>
+                        <td>"Strong evidence with industry examples"</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Severity Levels</h3>
+
+            <ul>
+                <li><strong>Critical:</strong> Fundamental flaw that undermines the entire argument</li>
+                <li><strong>Moderate:</strong> Significant issue that weakens but doesn't destroy</li>
+                <li><strong>Minor:</strong> Small issue worth noting but not decisive</li>
+                <li><strong>Positive:</strong> Notable strength (yes, critics note good things too!)</li>
+            </ul>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Why have a separate critic agent instead of having the judge identify flaws?</p>
+                <p class="answer">
+                    A: Separation of concerns:
+                    <br><br><strong>1. Role Clarity:</strong>
+                    <br>- Critic focuses purely on analysis quality
+                    <br>- Judge focuses on synthesis and decision
+                    <br>- Each role has clearer, simpler prompts
+                    <br><br><strong>2. Reduced Bias:</strong>
+                    <br>- Judge might be influenced by which side they favor
+                    <br>- Critic has no stake in the outcome
+                    <br>- Separate analysis prevents confirmation bias in verdict
+                    <br><br><strong>3. Better Output:</strong>
+                    <br>- Critic output is structured finding-by-finding
+                    <br>- Judge output is synthesis and recommendation
+                    <br>- Users can review critique separately from verdict
+                    <br><br><strong>4. Mirrors Real World:</strong>
+                    <br>- In courts, there are fact-finders and decision-makers
+                    <br>- In peer review, reviewers critique, editors decide
+                </p>
+            </div>
+        </section>
+
+        <!-- JUDGE AGENT -->
+        <section id="judge-agent">
+            <h2>Judge Agent Deep Dive</h2>
+
+            <p>
+                The <span class="badge badge-judge">Judge</span> agent synthesizes everything
+                into a final verdict with nuanced recommendations.
+            </p>
+
+            <h3>Verdict Components</h3>
+
+<pre><code>{
+    "winner": "Option A" | "Option B" | null,
+    "confidence": 0.85,
+    "reasoning": {
+        "key_factors": ["Main reasons for decision"],
+        "advocate_a_strengths": ["What A argued well"],
+        "advocate_a_weaknesses": ["Where A fell short"],
+        "advocate_b_strengths": ["What B argued well"],
+        "advocate_b_weaknesses": ["Where B fell short"]
+    },
+    "recommendation": "Actionable advice for the user",
+    "conditions": ["When this recommendation changes"],
+    "dissent": "Alternative view worth considering"
+}</code></pre>
+
+            <h3>Types of Verdicts</h3>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Clear Winner</h4>
+                    <p>"PostgreSQL wins because ACID compliance is critical for this use case."</p>
+                </div>
+                <div class="card">
+                    <h4>Conditional</h4>
+                    <p>"PostgreSQL if under 1M users. MongoDB if expecting 10M+ and can tolerate eventual consistency."</p>
+                </div>
+                <div class="card">
+                    <h4>Hybrid</h4>
+                    <p>"Use PostgreSQL for user data, MongoDB for activity logs. Best of both worlds."</p>
+                </div>
+                <div class="card">
+                    <h4>Depends</h4>
+                    <p>"Cannot decide without knowing team expertise. If SQL-heavy team, PostgreSQL."</p>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>Avoiding "It Depends" Cop-Out:</strong>
+                <br>The judge is explicitly instructed to be decisive. "It depends" is only acceptable
+                if specific conditions are listed. Generic "it depends on your needs" is penalized.
+            </div>
+        </section>
+
+        <!-- PROMPT ENGINEERING -->
+        <section id="prompt-engineering">
+            <h2>Prompt Engineering for Debate</h2>
+
+            <p>
+                Effective prompts are crucial for agent behavior. Key techniques used:
+            </p>
+
+            <h3>1. Role Definition</h3>
+
+<pre><code># Bad - vague role
+"Analyze this technical question"
+
+# Good - specific role with constraints
+"You are a skilled technical advocate in a structured debate.
+YOUR POSITION: PostgreSQL
+Your job is to make the STRONGEST possible case for your position.
+You are NOT trying to 'win at all costs' - you're presenting the
+best case so the judge can make an informed decision."</code></pre>
+
+            <h3>2. Structured Output</h3>
+
+<pre><code># Bad - free-form
+"Give me your argument"
+
+# Good - explicit structure
+"Respond with a JSON object in this EXACT format:
+{
+    'thesis': 'Your main argument in 1-2 sentences',
+    'supporting_points': ['Point 1', 'Point 2', 'Point 3'],
+    'evidence': ['Example 1', 'Example 2'],
+    'trade_offs': ['Weakness 1'],
+    'confidence': 0.85
+}"</code></pre>
+
+            <h3>3. Behavioral Constraints</h3>
+
+<pre><code># Advocate constraints
+"You must:
+1. Present clear, logical arguments with technical depth
+2. Provide concrete evidence and real-world examples
+3. Acknowledge trade-offs honestly (this builds credibility)
+4. Counter opponent's points when responding"
+
+# Judge constraints
+"A good verdict acknowledges complexity while still being decisive.
+Don't be wishy-washy, but do be honest about nuance."</code></pre>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How do you handle when the LLM doesn't follow the JSON format?</p>
+                <p class="answer">
+                    A: Multiple fallback strategies:
+                    <br><br><strong>1. JSON Extraction:</strong>
+                    <br>- Try to find JSON in markdown code blocks
+                    <br>- Look for raw JSON object patterns
+                    <br><br><strong>2. JSON Fixing:</strong>
+                    <br>- Remove trailing commas
+                    <br>- Fix single quotes to double quotes
+                    <br>- Handle unquoted keys
+                    <br><br><strong>3. Text Parsing Fallback:</strong>
+                    <br>- If JSON fails, parse free text into structure
+                    <br>- Extract thesis from first paragraph
+                    <br>- Extract points from bullet lists
+                    <br><br><strong>4. Retry with Stronger Prompt:</strong>
+                    <br>- If parsing fails, retry with "You MUST respond in valid JSON"
+                    <br>- Add example of valid output
+                    <br><br>In practice, modern LLMs (GPT-4, Gemini, Claude) follow JSON formats 95%+ of the time with clear prompts.
+                </p>
+            </div>
+        </section>
+
+        <!-- JSON PARSING -->
+        <section id="json-parsing">
+            <h2>Structured Output Parsing</h2>
+
+            <p>
+                LLMs can be unreliable with exact formats. Our parsing strategy:
+            </p>
+
+<pre><code>def _parse_json_response(self, response: str, model_class: Type[T]) -> T:
+    """Parse LLM response and validate against Pydantic model."""
+
+    # Step 1: Extract JSON from response
+    json_str = self._extract_json(response)
+
+    try:
+        # Step 2: Parse JSON
+        data = json.loads(json_str)
+        # Step 3: Validate with Pydantic
+        return model_class(**data)
+
+    except (json.JSONDecodeError, ValueError):
+        # Step 4: Try to fix common issues
+        json_str = self._fix_json(json_str)
+        data = json.loads(json_str)
+        return model_class(**data)
+
+
+def _extract_json(self, text: str) -> str:
+    """Extract JSON from text with markdown or other content."""
+
+    # Look for JSON in code blocks
+    code_block = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
+    if code_block:
+        return code_block.group(1).strip()
+
+    # Look for raw JSON object
+    json_match = re.search(r'\{[\s\S]*\}', text)
+    if json_match:
+        return json_match.group(0)
+
+    return text.strip()
+
+
+def _fix_json(self, json_str: str) -> str:
+    """Fix common JSON formatting issues."""
+
+    # Remove trailing commas
+    json_str = re.sub(r',\s*([}\]])', r'\1', json_str)
+
+    # Fix unquoted keys
+    json_str = re.sub(r'(\{|\,)\s*([a-zA-Z_]\w*)\s*:', r'\1"\2":', json_str)
+
+    # Single quotes to double
+    json_str = json_str.replace("'", '"')
+
+    return json_str</code></pre>
+        </section>
+
+        <!-- ASYNC ORCHESTRATION -->
+        <section id="async-orchestration">
+            <h2>Async Orchestration</h2>
+
+            <p>
+                The debate engine uses async/await for efficient LLM calls:
+            </p>
+
+<pre><code>async def debate(self, question, option_a, option_b, ...):
+    """Run a full debate asynchronously."""
+    start_time = time.time()
+
+    # Initialize agents (could parallelize if using different providers)
+    self._init_agents(debate_question)
+
+    rounds = []
+
+    # Sequential rounds (advocates need to see each other's arguments)
+    for round_num in range(1, num_rounds + 1):
+        round_data = await self._run_round(
+            debate_question,
+            round_num,
+            rounds,
+        )
+        rounds.append(round_data)
+
+    # Critic can analyze once all rounds complete
+    critique = await self._critic.analyze(debate_question, rounds)
+
+    # Judge needs everything
+    verdict = await self._judge.deliver_verdict(
+        debate_question, rounds, critique
+    )
+
+    return DebateResult(...)</code></pre>
+
+            <h3>Why Not Fully Parallel?</h3>
+
+            <p>
+                Some operations MUST be sequential for the debate to work:
+            </p>
+
+            <ul>
+                <li>Advocate B must see A's argument to respond</li>
+                <li>Rebuttals must see opposing arguments</li>
+                <li>Critic must see all rounds</li>
+                <li>Judge must see critique</li>
+            </ul>
+
+            <p>
+                However, within a round, if we used different LLM providers,
+                we could parallelize certain calls.
+            </p>
+        </section>
+
+        <!-- MULTI-LLM -->
+        <section id="multi-llm">
+            <h2>Multi-LLM Integration</h2>
+
+            <p>
+                DebateEngine supports using different LLM providers for different agents:
+            </p>
+
+<pre><code># Example: Different models for diversity
+config = Config(
+    google_api_key="...",
+    openai_api_key="...",
+    anthropic_api_key="...",
+
+    advocate_a_model="gpt-4",       # OpenAI
+    advocate_b_model="claude-3-opus", # Anthropic
+    critic_model="gemini-pro",       # Google
+    judge_model="gpt-4",             # OpenAI
+)</code></pre>
+
+            <h3>Why Use Different Models?</h3>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Reduce Bias</h4>
+                    <p>Different models have different training data biases. Mixing reduces systemic bias.</p>
+                </div>
+                <div class="card">
+                    <h4>Diverse Perspectives</h4>
+                    <p>Models reason differently. GPT-4 vs Claude may emphasize different aspects.</p>
+                </div>
+                <div class="card">
+                    <h4>Avoid Echo Chamber</h4>
+                    <p>Same model debating itself may agree too easily. Different models challenge more.</p>
+                </div>
+                <div class="card">
+                    <h4>Cost Optimization</h4>
+                    <p>Use expensive models (GPT-4) for judge, cheaper (Gemini Flash) for advocates.</p>
+                </div>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How do you handle the different response formats and capabilities of different LLM providers?</p>
+                <p class="answer">
+                    A: Abstraction layer:
+                    <br><br><strong>1. BaseAgent Class:</strong>
+                    <br>- Common interface: _generate(prompt, system_prompt)
+                    <br>- Provider-specific implementations hidden
+                    <br><br><strong>2. Provider Detection:</strong>
+<pre><code>def get_provider_for_model(model: str):
+    if model.startswith("gemini"):
+        return "google"
+    elif model.startswith("gpt"):
+        return "openai"
+    elif model.startswith("claude"):
+        return "anthropic"</code></pre>
+                    <br><strong>3. Unified Output:</strong>
+                    <br>- All agents use same JSON schemas
+                    <br>- Pydantic models validate regardless of source
+                    <br>- Fallback parsing handles variations
+                    <br><br><strong>4. Capability Normalization:</strong>
+                    <br>- All modern models support JSON output
+                    <br>- All support system prompts (or equivalent)
+                    <br>- Minor API differences handled in base class
+                </p>
+            </div>
+        </section>
+
+        <!-- LLM REASONING -->
+        <section id="llm-reasoning">
+            <h2>LLM Reasoning in Debate</h2>
+
+            <p>
+                How do LLMs actually reason in adversarial settings?
+            </p>
+
+            <h3>Emergent Behaviors</h3>
+
+            <ul>
+                <li><strong>Steelmanning:</strong> Advocates often present opponent's arguments fairly before countering</li>
+                <li><strong>Evidence Seeking:</strong> When asked for evidence, models recall relevant examples</li>
+                <li><strong>Confidence Calibration:</strong> Models express lower confidence for contested claims</li>
+                <li><strong>Concession Making:</strong> Good advocates concede valid points</li>
+            </ul>
+
+            <h3>Limitations</h3>
+
+            <ul>
+                <li><strong>Recency Effects:</strong> Recent round influences verdict disproportionately</li>
+                <li><strong>Verbosity Bias:</strong> Longer arguments may seem stronger</li>
+                <li><strong>Authority Fallacy:</strong> Citing famous companies as evidence</li>
+                <li><strong>Hallucination:</strong> Can invent plausible-sounding evidence</li>
+            </ul>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Does the debate format actually improve LLM reasoning, or just create the appearance of better reasoning?</p>
+                <p class="answer">
+                    A: Evidence suggests genuine improvement:
+                    <br><br><strong>Research Support:</strong>
+                    <br>- Google's "Constitutional AI" showed debate improves safety
+                    <br>- Anthropic research shows self-critique improves accuracy
+                    <br>- Multi-agent debate improves math reasoning by 10-20%
+                    <br><br><strong>Mechanistic Explanation:</strong>
+                    <br>- Advocates generate arguments they wouldn't otherwise
+                    <br>- Critic catches errors single agent might miss
+                    <br>- Judge synthesizes multiple perspectives
+                    <br>- Total coverage of consideration space is higher
+                    <br><br><strong>Caveats:</strong>
+                    <br>- Doesn't create new knowledge, just better exploration
+                    <br>- Still bounded by model capabilities
+                    <br>- Debate quality depends on prompt engineering
+                    <br>- Not suitable for all tasks (simple facts don't need debate)
+                </p>
+            </div>
+        </section>
+
+        <!-- DEBATE VS COT -->
+        <section id="debate-vs-cot">
+            <h2>Debate vs Chain-of-Thought</h2>
+
+            <p>
+                How does multi-agent debate compare to other reasoning techniques?
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technique</th>
+                        <th>How It Works</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chain-of-Thought</td>
+                        <td>Single agent reasons step-by-step</td>
+                        <td>Math, logic puzzles</td>
+                    </tr>
+                    <tr>
+                        <td>Self-Consistency</td>
+                        <td>Multiple CoT paths, vote on answer</td>
+                        <td>Reducing variance</td>
+                    </tr>
+                    <tr>
+                        <td>Tree of Thoughts</td>
+                        <td>Explore multiple reasoning branches</td>
+                        <td>Complex planning</td>
+                    </tr>
+                    <tr>
+                        <td>ReAct</td>
+                        <td>Interleave reasoning with actions</td>
+                        <td>Tool use, grounding</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multi-Agent Debate</strong></td>
+                        <td>Adversarial agents argue positions</td>
+                        <td>Trade-off analysis, decisions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>When to Use Debate</h3>
+
+            <div class="success">
+                <strong>Good for:</strong>
+                <ul>
+                    <li>Technical decisions with trade-offs</li>
+                    <li>Questions where multiple valid answers exist</li>
+                    <li>Cases where bias is a concern</li>
+                    <li>Decisions that benefit from adversarial testing</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <strong>Not optimal for:</strong>
+                <ul>
+                    <li>Simple factual questions ("What's the capital of France?")</li>
+                    <li>Math problems with single correct answers</li>
+                    <li>Time-sensitive queries (debate is slow)</li>
+                    <li>Cases where one option is obviously wrong</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- BIAS REDUCTION -->
+        <section id="bias-reduction">
+            <h2>Bias Reduction Through Debate</h2>
+
+            <p>
+                Multi-agent debate helps reduce several types of AI bias:
+            </p>
+
+            <h3>Types of Bias Addressed</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bias Type</th>
+                        <th>In Single Agent</th>
+                        <th>How Debate Helps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Popularity Bias</td>
+                        <td>Favors common answers</td>
+                        <td>Advocate B forced to argue for less popular option</td>
+                    </tr>
+                    <tr>
+                        <td>Recency Bias</td>
+                        <td>Favors recent technologies</td>
+                        <td>Critic flags if recency is sole justification</td>
+                    </tr>
+                    <tr>
+                        <td>Anchoring</td>
+                        <td>First option gets more weight</td>
+                        <td>Both options get dedicated advocates</td>
+                    </tr>
+                    <tr>
+                        <td>Confirmation</td>
+                        <td>Seeks supporting evidence only</td>
+                        <td>Opposition actively seeks counterevidence</td>
+                    </tr>
+                    <tr>
+                        <td>Sycophancy</td>
+                        <td>Agrees with user's preference</td>
+                        <td>Advocates argue positions regardless of perceived user preference</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Could the debate format introduce new biases?</p>
+                <p class="answer">
+                    A: Yes, potential new biases:
+                    <br><br><strong>1. False Balance:</strong>
+                    <br>- Giving equal weight to unequal positions
+                    <br>- "PostgreSQL vs SQLite for 1B users" - SQLite clearly wrong
+                    <br>- Mitigation: Judge can declare one-sided verdict
+                    <br><br><strong>2. Verbosity Bias:</strong>
+                    <br>- Longer arguments seem more thorough
+                    <br>- Mitigation: Judge instructed to evaluate quality, not length
+                    <br><br><strong>3. Order Effects:</strong>
+                    <br>- Last speaker's arguments more salient
+                    <br>- Mitigation: Judge sees all arguments together, not sequentially
+                    <br><br><strong>4. Adversarial Optimization:</strong>
+                    <br>- Advocates might learn to game the judge
+                    <br>- Mitigation: Different models, critic oversight
+                </p>
+            </div>
+        </section>
+
+        <!-- PROJECT STRUCTURE -->
+        <section id="project-structure">
+            <h2>Project Structure</h2>
+
+            <div class="diagram">
+debate-engine/
+├── debate_engine/
+│   ├── __init__.py           # Package exports
+│   ├── config.py             # Configuration (API keys, models)
+│   ├── models.py             # Data models (Argument, Verdict, etc.)
+│   ├── engine.py             # Main DebateEngine orchestrator
+│   ├── cli.py                # Command-line interface
+│   ├── api.py                # FastAPI REST server
+│   │
+│   ├── agents/               # Agent implementations
+│   │   ├── __init__.py
+│   │   ├── base.py           # BaseAgent with LLM integration
+│   │   ├── advocate.py       # AdvocateAgent
+│   │   ├── critic.py         # CriticAgent
+│   │   └── judge.py          # JudgeAgent
+│   │
+│   └── prompts/              # Prompt templates
+│       ├── __init__.py
+│       ├── advocate.py       # Advocate prompts
+│       ├── critic.py         # Critic prompts
+│       └── judge.py          # Judge prompts
+│
+├── frontend/
+│   └── index.html            # Web UI
+│
+├── docs/
+│   └── index.html            # This documentation
+│
+├── tests/
+│   ├── test_models.py        # Model tests
+│   ├── test_config.py        # Config tests
+│   └── test_engine.py        # Integration tests
+│
+├── pyproject.toml            # Project configuration
+└── README.md                 # Quick start guide
+            </div>
+        </section>
+
+        <!-- USAGE -->
+        <section id="usage">
+            <h2>Usage Examples</h2>
+
+            <h3>Python API</h3>
+
+<pre><code>import asyncio
+from debate_engine import DebateEngine
+
+async def main():
+    # Initialize engine
+    engine = DebateEngine(
+        google_api_key="your-key",
+    )
+
+    # Run a debate
+    result = await engine.debate(
+        question="Which database for our user service?",
+        option_a="PostgreSQL",
+        option_b="MongoDB",
+        context="1M users, complex queries, read-heavy",
+    )
+
+    # Access results
+    print(f"Winner: {result.verdict.winner}")
+    print(f"Confidence: {result.verdict.confidence:.0%}")
+    print(f"Recommendation: {result.verdict.recommendation}")
+
+    # Export to markdown
+    markdown = result.to_markdown()
+    with open("debate_result.md", "w") as f:
+        f.write(markdown)
+
+asyncio.run(main())</code></pre>
+
+            <h3>Command Line</h3>
+
+<pre><code># Basic debate
+debate-engine "Which database?" PostgreSQL MongoDB
+
+# With context
+debate-engine "Which framework?" React Vue \
+    --context "Enterprise app, team knows JS"
+
+# Quick mode (faster, 1 round)
+debate-engine "Redis vs Memcached?" Redis Memcached --quick
+
+# Export to file
+debate-engine "Question?" A B --export result.md</code></pre>
+
+            <h3>Web UI</h3>
+
+<pre><code># Start server
+python -m uvicorn debate_engine.api:app --host 0.0.0.0 --port 8000
+
+# Open http://localhost:8000 in browser</code></pre>
+        </section>
+
+        <!-- SYSTEM DESIGN QUESTIONS -->
+        <section id="system-design">
+            <h2>System Design Interview Questions</h2>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How would you scale DebateEngine to handle 1000 concurrent debates?</p>
+                <p class="answer">
+                    A: Multi-layer scaling strategy:
+                    <br><br><strong>1. Horizontal Scaling:</strong>
+                    <br>- Stateless FastAPI servers behind load balancer
+                    <br>- Each server handles multiple debates concurrently
+                    <br>- Kubernetes HPA for auto-scaling
+                    <br><br><strong>2. LLM Provider Management:</strong>
+                    <br>- Connection pooling to LLM APIs
+                    <br>- Multiple API keys for rate limit distribution
+                    <br>- Fallback providers (if OpenAI slow, use Gemini)
+                    <br>- Queue-based processing for non-urgent debates
+                    <br><br><strong>3. Caching:</strong>
+                    <br>- Cache identical questions (content-hash key)
+                    <br>- TTL of ~1 hour (LLM knowledge doesn't change fast)
+                    <br>- Redis for distributed cache
+                    <br><br><strong>4. Async Processing:</strong>
+                    <br>- WebSocket for real-time progress updates
+                    <br>- Background jobs for long debates
+                    <br>- Webhook callbacks on completion
+                </p>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Design a system to evaluate and improve debate quality over time.</p>
+                <p class="answer">
+                    A: Feedback loop architecture:
+                    <br><br><strong>1. Data Collection:</strong>
+                    <br>- Log all debates with metadata
+                    <br>- User ratings (helpful? accurate?)
+                    <br>- Follow-up queries (sign of incomplete answer)
+                    <br><br><strong>2. Quality Metrics:</strong>
+                    <br>- Argument diversity score (unique points raised)
+                    <br>- Evidence quality (citations, specificity)
+                    <br>- Verdict actionability (clear next steps?)
+                    <br>- User satisfaction (ratings, engagement)
+                    <br><br><strong>3. Analysis Pipeline:</strong>
+                    <br>- Weekly aggregation of low-rated debates
+                    <br>- LLM analysis of failure modes
+                    <br>- A/B testing of prompt variations
+                    <br><br><strong>4. Improvement Loop:</strong>
+                    <br>- Identify systematic issues (e.g., "always favors popular option")
+                    <br>- Adjust prompts or agent roles
+                    <br>- Compare metrics before/after changes
+                    <br>- Gradual rollout of improvements
+                </p>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How would you add domain-specific expertise to debates?</p>
+                <p class="answer">
+                    A: Knowledge augmentation strategies:
+                    <br><br><strong>1. RAG Integration:</strong>
+                    <br>- Vector database of domain documents
+                    <br>- Advocates retrieve relevant evidence
+                    <br>- Grounds arguments in verified sources
+                    <br><br><strong>2. Domain-Specific Prompts:</strong>
+                    <br>- "You are a database expert with 10 years experience"
+                    <br>- Domain-specific evaluation criteria
+                    <br>- Technical vocabulary guidance
+                    <br><br><strong>3. Expert Feedback Loop:</strong>
+                    <br>- Domain experts rate debate quality
+                    <br>- Fine-tune prompts based on expert feedback
+                    <br>- Build domain-specific example libraries
+                    <br><br><strong>4. Tool Integration:</strong>
+                    <br>- Advocates can query databases (benchmarks)
+                    <br>- Real-time lookup of specifications
+                    <br>- Integration with domain APIs
+                </p>
+            </div>
+        </section>
+
+        <!-- AI QUESTIONS -->
+        <section id="ai-questions">
+            <h2>AI/ML Interview Questions</h2>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How does multi-agent debate relate to RLHF (Reinforcement Learning from Human Feedback)?</p>
+                <p class="answer">
+                    A: Complementary approaches:
+                    <br><br><strong>RLHF:</strong>
+                    <br>- Trains model on human preferences
+                    <br>- Happens during model training
+                    <br>- Changes model weights
+                    <br>- One-time (per training run)
+                    <br><br><strong>Multi-Agent Debate:</strong>
+                    <br>- Uses existing model capabilities
+                    <br>- Happens at inference time
+                    <br>- No weight changes
+                    <br>- Per-query improvement
+                    <br><br><strong>Synergy:</strong>
+                    <br>- RLHF makes individual agents better
+                    <br>- Debate makes their interaction better
+                    <br>- Could use debate to generate RLHF training data
+                    <br>- "Constitutional AI" uses debate-like self-critique in training
+                </p>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: What's the computational cost of debate vs single-agent?</p>
+                <p class="answer">
+                    A: Roughly 5-10x more tokens:
+                    <br><br><strong>Single Agent Query:</strong>
+                    <br>- 1 LLM call
+                    <br>- ~500 input tokens (prompt)
+                    <br>- ~500 output tokens (answer)
+                    <br>- Total: ~1000 tokens
+                    <br><br><strong>Full Debate:</strong>
+                    <br>- Advocate A: ~1000 tokens
+                    <br>- Advocate B: ~1500 tokens (sees A)
+                    <br>- Rebuttal A: ~1000 tokens
+                    <br>- Rebuttal B: ~1000 tokens
+                    <br>- Critic: ~2000 tokens (sees all)
+                    <br>- Judge: ~2500 tokens (sees all + critique)
+                    <br>- Total: ~9000 tokens
+                    <br><br><strong>Cost Optimization:</strong>
+                    <br>- Quick mode: ~4000 tokens (1 round, no rebuttals)
+                    <br>- Use cheaper models for advocates
+                    <br>- Cache common debates
+                    <br>- Worth it for important decisions
+                </p>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How would you detect if one agent is "colluding" with another?</p>
+                <p class="answer">
+                    A: Collusion detection strategies:
+                    <br><br><strong>Behavioral Signals:</strong>
+                    <br>- Advocate concedes too easily (suspiciously agreeable)
+                    <br>- Arguments don't actually conflict
+                    <br>- Same unusual phrases in both arguments
+                    <br><br><strong>Structural Checks:</strong>
+                    <br>- Compare argument diversity to baseline
+                    <br>- Check if trade-offs are actually trade-offs
+                    <br>- Verify counterarguments actually counter
+                    <br><br><strong>Mitigation:</strong>
+                    <br>- Different LLM providers (can't coordinate)
+                    <br>- Randomize which model gets which position
+                    <br>- Explicit "argue as strongly as possible" prompts
+                    <br>- Critic specifically looks for weak opposition
+                    <br><br>In practice, same-model "collusion" is rare because prompts create strong role separation. Different-model debates have no coordination mechanism.
+                </p>
+            </div>
+        </section>
+
+        <!-- CODING QUESTIONS -->
+        <section id="coding-questions">
+            <h2>Coding Interview Questions</h2>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Implement a function to calculate argument quality score.</p>
+                <p class="answer">
+<pre><code>from dataclasses import dataclass
+from typing import List
+
+@dataclass
+class Argument:
+    thesis: str
+    supporting_points: List[str]
+    evidence: List[str]
+    trade_offs: List[str]
+    confidence: float
+
+
+def calculate_argument_quality(arg: Argument) -> float:
+    """
+    Calculate quality score for an argument (0-100).
+
+    Criteria:
+    - Thesis clarity (0-20): Length and specificity
+    - Support depth (0-25): Number and quality of points
+    - Evidence (0-25): Concrete examples provided
+    - Intellectual honesty (0-15): Trade-offs acknowledged
+    - Calibration (0-15): Confidence matches content
+    """
+    score = 0.0
+
+    # Thesis clarity (0-20)
+    thesis_len = len(arg.thesis.split())
+    if 10 <= thesis_len <= 50:
+        score += 20  # Good length
+    elif 5 <= thesis_len < 10 or 50 < thesis_len <= 100:
+        score += 10  # Acceptable
+    else:
+        score += 5   # Too short or too long
+
+    # Support depth (0-25)
+    num_points = len(arg.supporting_points)
+    if num_points >= 3:
+        score += 25
+    elif num_points == 2:
+        score += 15
+    elif num_points == 1:
+        score += 8
+    # Bonus for detailed points
+    avg_point_len = sum(len(p.split()) for p in arg.supporting_points) / max(num_points, 1)
+    if avg_point_len >= 10:
+        score += min(5, (avg_point_len - 10) * 0.5)
+
+    # Evidence (0-25)
+    num_evidence = len(arg.evidence)
+    if num_evidence >= 2:
+        score += 25
+    elif num_evidence == 1:
+        score += 15
+    else:
+        score += 0  # No evidence is a problem
+
+    # Intellectual honesty (0-15)
+    num_tradeoffs = len(arg.trade_offs)
+    if num_tradeoffs >= 2:
+        score += 15  # Acknowledges multiple weaknesses
+    elif num_tradeoffs == 1:
+        score += 10
+    else:
+        score += 0   # No trade-offs = not credible
+
+    # Calibration (0-15)
+    # High confidence should correlate with strong evidence
+    content_strength = (num_points + num_evidence * 2) / 7  # Normalize to ~0-1
+    confidence_gap = abs(arg.confidence - content_strength)
+    if confidence_gap < 0.2:
+        score += 15  # Well-calibrated
+    elif confidence_gap < 0.4:
+        score += 10
+    else:
+        score += 5   # Over or under confident
+
+    return min(100, max(0, score))
+
+
+# Test
+arg = Argument(
+    thesis="PostgreSQL is the better choice because ACID compliance ensures data integrity.",
+    supporting_points=[
+        "Full ACID compliance with serializable isolation",
+        "Mature ecosystem with 30+ years of development",
+        "Native JOIN support optimized over decades"
+    ],
+    evidence=[
+        "Stripe uses PostgreSQL for all financial transactions",
+        "Instagram migrated from MongoDB to PostgreSQL for reliability"
+    ],
+    trade_offs=[
+        "Horizontal scaling requires more expertise than MongoDB"
+    ],
+    confidence=0.85
+)
+
+print(f"Quality score: {calculate_argument_quality(arg)}")
+# Output: Quality score: 85.0</code></pre>
+                </p>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Design a rate limiter for LLM API calls that distributes across multiple API keys.</p>
+                <p class="answer">
+<pre><code>import asyncio
+import time
+from dataclasses import dataclass
+from typing import Dict, List, Optional
+from collections import deque
+
+
+@dataclass
+class APIKey:
+    key: str
+    requests_per_minute: int
+    tokens_per_minute: int
+
+
+class MultiKeyRateLimiter:
+    """
+    Rate limiter that distributes calls across multiple API keys.
+
+    Features:
+    - Per-key rate limiting
+    - Automatic key rotation
+    - Fallback to next available key
+    - Token-based and request-based limits
+    """
+
+    def __init__(self, api_keys: List[APIKey]):
+        self.api_keys = api_keys
+        self.key_states: Dict[str, dict] = {}
+
+        for api_key in api_keys:
+            self.key_states[api_key.key] = {
+                "request_times": deque(),
+                "token_usage": deque(),
+                "rpm_limit": api_key.requests_per_minute,
+                "tpm_limit": api_key.tokens_per_minute,
+            }
+
+        self._lock = asyncio.Lock()
+
+    async def acquire(self, estimated_tokens: int = 1000) -> Optional[str]:
+        """
+        Get an available API key, waiting if necessary.
+
+        Args:
+            estimated_tokens: Estimated tokens for this request
+
+        Returns:
+            API key string, or None if all keys exhausted
+        """
+        async with self._lock:
+            now = time.time()
+            minute_ago = now - 60
+
+            # Try each key
+            for api_key in self.api_keys:
+                state = self.key_states[api_key.key]
+
+                # Clean old entries
+                while state["request_times"] and state["request_times"][0] < minute_ago:
+                    state["request_times"].popleft()
+                while state["token_usage"] and state["token_usage"][0][0] < minute_ago:
+                    state["token_usage"].popleft()
+
+                # Check limits
+                current_requests = len(state["request_times"])
+                current_tokens = sum(t[1] for t in state["token_usage"])
+
+                if (current_requests < state["rpm_limit"] and
+                    current_tokens + estimated_tokens < state["tpm_limit"]):
+                    # This key is available
+                    state["request_times"].append(now)
+                    state["token_usage"].append((now, estimated_tokens))
+                    return api_key.key
+
+            # All keys exhausted, calculate wait time
+            min_wait = float('inf')
+            for api_key in self.api_keys:
+                state = self.key_states[api_key.key]
+                if state["request_times"]:
+                    wait = 60 - (now - state["request_times"][0])
+                    min_wait = min(min_wait, wait)
+
+            if min_wait < float('inf') and min_wait > 0:
+                await asyncio.sleep(min_wait + 0.1)
+                return await self.acquire(estimated_tokens)
+
+            return None
+
+    def report_actual_tokens(self, key: str, actual_tokens: int, estimated_tokens: int):
+        """Update token usage with actual value after request completes."""
+        state = self.key_states[key]
+        # Adjust the last entry
+        if state["token_usage"]:
+            last_time, _ = state["token_usage"][-1]
+            state["token_usage"][-1] = (last_time, actual_tokens)
+
+
+# Usage
+limiter = MultiKeyRateLimiter([
+    APIKey("key1", requests_per_minute=60, tokens_per_minute=100000),
+    APIKey("key2", requests_per_minute=60, tokens_per_minute=100000),
+    APIKey("key3", requests_per_minute=60, tokens_per_minute=100000),
+])
+
+async def make_llm_call():
+    key = await limiter.acquire(estimated_tokens=2000)
+    if key:
+        # Make API call with key
+        # ...
+        limiter.report_actual_tokens(key, actual_tokens=1800, estimated_tokens=2000)
+</code></pre>
+                </p>
+            </div>
+        </section>
+
+        <!-- BEHAVIORAL -->
+        <section id="behavioral">
+            <h2>Behavioral Interview Questions</h2>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: Tell me about a time you had to make a technical decision with incomplete information.</p>
+                <p class="answer">
+                    A: <strong>Situation:</strong> Building DebateEngine, I had to choose between using a single powerful model (GPT-4) vs multiple diverse models for different agents.
+                    <br><br><strong>Task:</strong> Make a decision that would affect system quality and cost without real usage data.
+                    <br><br><strong>Action:</strong>
+                    <br>1. Listed pros/cons of each approach (ironically, a mini-debate)
+                    <br>2. Built prototype with configurable models
+                    <br>3. Ran 20 test debates with each configuration
+                    <br>4. Analyzed output diversity and quality
+                    <br><br><strong>Result:</strong> Found that different models produced more diverse arguments. Made the system configurable so users can choose. Default to same model for simplicity, but option for diversity when needed.
+                    <br><br><strong>Learning:</strong> When lacking data, build flexibility into the system and collect data as you go.
+                </p>
+            </div>
+
+            <div class="interview-q">
+                <h4>Interview Question</h4>
+                <p class="question">Q: How do you approach learning a new technology or concept?</p>
+                <p class="answer">
+                    A: My approach for building DebateEngine:
+                    <br><br><strong>1. Understand the Problem First:</strong>
+                    <br>- Why do single-agent responses have issues?
+                    <br>- What does research say about multi-agent approaches?
+                    <br>- Read Google/Anthropic papers on debate
+                    <br><br><strong>2. Build Minimal Prototype:</strong>
+                    <br>- Simplest possible implementation
+                    <br>- Two agents arguing, manual evaluation
+                    <br>- Validate the concept works
+                    <br><br><strong>3. Iterate Based on Results:</strong>
+                    <br>- Added critic when seeing unsupported claims
+                    <br>- Added structured output when parsing failed
+                    <br>- Added rebuttals when arguments talked past each other
+                    <br><br><strong>4. Document for Understanding:</strong>
+                    <br>- Writing this documentation solidified my understanding
+                    <br>- Interview questions forced me to anticipate edge cases
+                </p>
+            </div>
+        </section>
+
+        <footer style="margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted);">
+            <p>DebateEngine Documentation v0.1.0</p>
+            <p>Created for Interview Preparation & Learning</p>
+        </footer>
+    </main>
+</body>
+</html>

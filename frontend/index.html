@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DebateEngine - Multi-Agent Technical Decisions</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --advocate-a: #3b82f6;
+            --advocate-b: #a855f7;
+            --critic: #f59e0b;
+            --judge: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .options-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .option-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid var(--border);
+            transition: border-color 0.2s;
+        }
+
+        .option-card.option-a {
+            border-color: var(--advocate-a);
+        }
+
+        .option-card.option-b {
+            border-color: var(--advocate-b);
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .option-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .option-badge.a {
+            background: var(--advocate-a);
+        }
+
+        .option-badge.b {
+            background: var(--advocate-b);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Examples */
+        .examples-section {
+            margin-bottom: 2rem;
+        }
+
+        .examples-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .examples-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .example-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .example-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Loading */
+        .loading-section {
+            display: none;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .loading-section.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-status {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .loading-agents {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .agent-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .agent-status.active {
+            border: 1px solid var(--primary);
+        }
+
+        .agent-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .agent-dot.active {
+            background: var(--success);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        /* Verdict Card */
+        .verdict-card {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg));
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--judge);
+            text-align: center;
+        }
+
+        .verdict-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--judge);
+            margin-bottom: 1rem;
+        }
+
+        .verdict-winner {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .verdict-confidence {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 4px;
+            overflow: hidden;
+            max-width: 300px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--judge), var(--success));
+            transition: width 1s ease-out;
+        }
+
+        .verdict-recommendation {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .verdict-recommendation h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Debate Rounds */
+        .rounds-section {
+            margin-bottom: 2rem;
+        }
+
+        .round-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .round-header {
+            background: var(--bg);
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .arguments-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .argument-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+        }
+
+        .argument-card.advocate-a {
+            border-top: 3px solid var(--advocate-a);
+        }
+
+        .argument-card.advocate-b {
+            border-top: 3px solid var(--advocate-b);
+        }
+
+        .argument-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .argument-agent {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .agent-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .agent-badge.a {
+            background: var(--advocate-a);
+        }
+
+        .agent-badge.b {
+            background: var(--advocate-b);
+        }
+
+        .confidence-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .argument-thesis {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .argument-points h5 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .argument-points ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .argument-points li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .argument-points li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .trade-offs li::before {
+            color: var(--warning);
+        }
+
+        /* Critique Section */
+        .critique-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--critic);
+        }
+
+        .critique-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--critic);
+        }
+
+        .findings-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .finding-card {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .finding-severity {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .finding-severity.critical {
+            background: var(--danger);
+        }
+
+        .finding-severity.moderate {
+            background: var(--warning);
+            color: black;
+        }
+
+        .finding-severity.minor {
+            background: var(--bg-input);
+        }
+
+        .finding-severity.positive {
+            background: var(--success);
+        }
+
+        .finding-content {
+            flex: 1;
+        }
+
+        .finding-target {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Key Factors */
+        .factors-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .factors-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .factors-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .factors-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .factors-list li:last-child {
+            border-bottom: none;
+        }
+
+        .factors-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Duration */
+        .duration-tag {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .options-row {
+                grid-template-columns: 1fr;
+            }
+
+            .arguments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .loading-agents {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DebateEngine</h1>
+            <p class="subtitle">Multi-Agent Adversarial Debate for Technical Decisions</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section" id="inputSection">
+            <div class="input-group">
+                <label for="question">Technical Question</label>
+                <textarea id="question" placeholder="What technical decision do you need to make?"></textarea>
+            </div>
+
+            <div class="options-row">
+                <div class="option-card option-a">
+                    <div class="option-label">
+                        <span class="option-badge a">A</span>
+                        <label for="optionA">Option A</label>
+                    </div>
+                    <input type="text" id="optionA" placeholder="First option">
+                </div>
+
+                <div class="option-card option-b">
+                    <div class="option-label">
+                        <span class="option-badge b">B</span>
+                        <label for="optionB">Option B</label>
+                    </div>
+                    <input type="text" id="optionB" placeholder="Second option">
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-top: 1.5rem;">
+                <label for="context">Context (Optional)</label>
+                <textarea id="context" placeholder="Add any constraints, requirements, or additional context..."></textarea>
+            </div>
+
+            <div class="examples-section">
+                <div class="examples-title">Quick Examples:</div>
+                <div class="examples-grid" id="examplesGrid">
+                    <!-- Examples loaded dynamically -->
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" id="startDebate" onclick="startDebate()">
+                    Start Debate
+                </button>
+                <button class="btn btn-secondary" onclick="startDebate(true)">
+                    Quick Mode
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section class="loading-section" id="loadingSection">
+            <div class="spinner"></div>
+            <div class="loading-status" id="loadingStatus">Initializing debate agents...</div>
+            <div class="loading-agents">
+                <div class="agent-status" id="agentA">
+                    <div class="agent-dot" id="dotA"></div>
+                    <span>Advocate A</span>
+                </div>
+                <div class="agent-status" id="agentB">
+                    <div class="agent-dot" id="dotB"></div>
+                    <span>Advocate B</span>
+                </div>
+                <div class="agent-status" id="agentCritic">
+                    <div class="agent-dot" id="dotCritic"></div>
+                    <span>Critic</span>
+                </div>
+                <div class="agent-status" id="agentJudge">
+                    <div class="agent-dot" id="dotJudge"></div>
+                    <span>Judge</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <div class="verdict-card">
+                <div class="verdict-title">Verdict</div>
+                <div class="verdict-winner" id="verdictWinner">-</div>
+                <div class="verdict-confidence" id="verdictConfidence">-</div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                </div>
+                <div class="verdict-recommendation">
+                    <h4>Recommendation</h4>
+                    <p id="verdictRecommendation">-</p>
+                </div>
+            </div>
+
+            <div class="factors-section">
+                <div class="factors-title">Key Factors</div>
+                <ul class="factors-list" id="keyFactors">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+
+            <div class="critique-section">
+                <div class="critique-title">
+                    <span>Critic's Analysis</span>
+                </div>
+                <div class="findings-grid" id="critiqueFindings">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1rem;">Debate Rounds</h3>
+            <div class="rounds-section" id="roundsSection">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div class="duration-tag" id="duration"></div>
+
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="resetDebate()">
+                    New Debate
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const API_BASE = '';
+
+        // Load examples on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch(`${API_BASE}/api/examples`);
+                const data = await res.json();
+                const grid = document.getElementById('examplesGrid');
+
+                data.examples.forEach(ex => {
+                    const btn = document.createElement('button');
+                    btn.className = 'example-btn';
+                    btn.textContent = ex.question.substring(0, 40) + '...';
+                    btn.onclick = () => loadExample(ex);
+                    grid.appendChild(btn);
+                });
+            } catch (e) {
+                console.error('Failed to load examples:', e);
+            }
+        });
+
+        function loadExample(example) {
+            document.getElementById('question').value = example.question;
+            document.getElementById('optionA').value = example.option_a;
+            document.getElementById('optionB').value = example.option_b;
+            document.getElementById('context').value = example.context || '';
+        }
+
+        async function startDebate(quickMode = false) {
+            const question = document.getElementById('question').value.trim();
+            const optionA = document.getElementById('optionA').value.trim();
+            const optionB = document.getElementById('optionB').value.trim();
+            const context = document.getElementById('context').value.trim();
+
+            if (!question || !optionA || !optionB) {
+                alert('Please fill in the question and both options.');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('loadingSection').classList.add('active');
+            document.getElementById('resultsSection').classList.remove('active');
+
+            // Simulate progress
+            simulateProgress();
+
+            try {
+                const res = await fetch(`${API_BASE}/api/debate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question,
+                        option_a: optionA,
+                        option_b: optionB,
+                        context: context || null,
+                        quick_mode: quickMode,
+                        num_rounds: 2,
+                    }),
+                });
+
+                if (!res.ok) {
+                    const error = await res.json();
+                    throw new Error(error.detail || 'Debate failed');
+                }
+
+                const result = await res.json();
+                displayResults(result);
+
+            } catch (e) {
+                alert('Error: ' + e.message);
+                resetDebate();
+            }
+        }
+
+        function simulateProgress() {
+            const statuses = [
+                { msg: 'Advocate A making opening argument...', agent: 'dotA' },
+                { msg: 'Advocate B responding...', agent: 'dotB' },
+                { msg: 'Processing rebuttals...', agent: null },
+                { msg: 'Critic analyzing arguments...', agent: 'dotCritic' },
+                { msg: 'Judge deliberating...', agent: 'dotJudge' },
+            ];
+
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i >= statuses.length) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                document.getElementById('loadingStatus').textContent = statuses[i].msg;
+
+                // Reset all dots
+                ['dotA', 'dotB', 'dotCritic', 'dotJudge'].forEach(id => {
+                    document.getElementById(id).classList.remove('active');
+                });
+
+                // Activate current dot
+                if (statuses[i].agent) {
+                    document.getElementById(statuses[i].agent).classList.add('active');
+                }
+
+                i++;
+            }, 3000);
+        }
+
+        function displayResults(result) {
+            // Hide loading, show results
+            document.getElementById('loadingSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.add('active');
+
+            // Verdict
+            const winner = result.verdict.winner || 'Nuanced';
+            document.getElementById('verdictWinner').textContent = winner;
+            document.getElementById('verdictConfidence').textContent =
+                `Confidence: ${Math.round(result.verdict.confidence * 100)}%`;
+            document.getElementById('confidenceFill').style.width =
+                `${result.verdict.confidence * 100}%`;
+            document.getElementById('verdictRecommendation').textContent =
+                result.verdict.recommendation;
+
+            // Key factors
+            const factorsList = document.getElementById('keyFactors');
+            factorsList.innerHTML = '';
+            result.verdict.key_factors.forEach(factor => {
+                const li = document.createElement('li');
+                li.textContent = factor;
+                factorsList.appendChild(li);
+            });
+
+            // Critique findings
+            const findingsGrid = document.getElementById('critiqueFindings');
+            findingsGrid.innerHTML = '';
+            result.critique_findings.forEach(finding => {
+                const card = document.createElement('div');
+                card.className = 'finding-card';
+                card.innerHTML = `
+                    <div class="finding-severity ${finding.severity}">${finding.severity}</div>
+                    <div class="finding-content">
+                        <div class="finding-target">${finding.target.replace('_', ' ').toUpperCase()} - ${finding.category.replace('_', ' ')}</div>
+                        <div>${finding.description}</div>
+                    </div>
+                `;
+                findingsGrid.appendChild(card);
+            });
+
+            // Rounds
+            const roundsSection = document.getElementById('roundsSection');
+            roundsSection.innerHTML = '';
+            result.rounds.forEach(round => {
+                const roundCard = document.createElement('div');
+                roundCard.className = 'round-card';
+                roundCard.innerHTML = `
+                    <div class="round-header">Round ${round.round_number}</div>
+                    <div class="arguments-grid">
+                        ${round.advocate_a ? renderArgument(round.advocate_a, 'a') : ''}
+                        ${round.advocate_b ? renderArgument(round.advocate_b, 'b') : ''}
+                    </div>
+                `;
+                roundsSection.appendChild(roundCard);
+            });
+
+            // Duration
+            document.getElementById('duration').textContent =
+                `Debate completed in ${(result.duration_ms / 1000).toFixed(1)} seconds`;
+        }
+
+        function renderArgument(arg, side) {
+            return `
+                <div class="argument-card advocate-${side}">
+                    <div class="argument-header">
+                        <div class="argument-agent">
+                            <span class="agent-badge ${side}">Advocate ${side.toUpperCase()}</span>
+                            <strong>${arg.position}</strong>
+                        </div>
+                        <span class="confidence-tag">${Math.round(arg.confidence * 100)}% confident</span>
+                    </div>
+                    <div class="argument-thesis">${arg.thesis}</div>
+                    <div class="argument-points">
+                        <h5>Supporting Points</h5>
+                        <ul>
+                            ${arg.supporting_points.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ${arg.evidence.length > 0 ? `
+                        <div class="argument-points" style="margin-top: 1rem;">
+                            <h5>Evidence</h5>
+                            <ul>
+                                ${arg.evidence.map(e => `<li>${e}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    ${arg.trade_offs.length > 0 ? `
+                        <div class="argument-points trade-offs" style="margin-top: 1rem;">
+                            <h5>Trade-offs</h5>
+                            <ul>
+                                ${arg.trade_offs.map(t => `<li>${t}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function resetDebate() {
+            document.getElementById('inputSection').style.display = 'block';
+            document.getElementById('loadingSection').classList.remove('active');
+            document.getElementById('resultsSection').classList.remove('active');
+
+            // Reset dots
+            ['dotA', 'dotB', 'dotCritic', 'dotJudge'].forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
