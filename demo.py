@@ -298,10 +298,10 @@ async def run_animated_debate(
 async def run_real_debate(question: str, option_a: str, option_b: str, context: str) -> None:
     """Run a real debate using the DebateEngine."""
     try:
-        from debate_engine import DebateEngine
-        from debate_engine.models import DebateConfig
+        from src import DebateEngine
+        from src.models import DebateConfig
     except ImportError:
-        console.print("[red]Error: debate_engine not installed. Run: pip install -e .[/]")
+        console.print("[red]Error: src module not found. Run: pip install -e .[/]")
         return
 
     engine = DebateEngine()

@@ -48,16 +48,16 @@ dev = [
 ]
 
 [project.scripts]
-debate-engine = "debate_engine.cli:main"
+debate-engine = "src.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/akercito-AIcoder/debate-engine"
-Repository = "https://github.com/akercito-AIcoder/debate-engine"
-Documentation = "https://github.com/akercito-AIcoder/debate-engine#readme"
+Homepage = "https://gitlab.com/akercito/debate-engine"
+Repository = "https://gitlab.com/akercito/debate-engine"
+Documentation = "https://gitlab.com/akercito/debate-engine#readme"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["debate_engine*"]
+include = ["src*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

@@ -6,7 +6,7 @@ import pytest
 import os
 from unittest.mock import patch
 
-from debate_engine.config import Config
+from src.config import Config
 
 
 class TestConfig:

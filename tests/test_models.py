@@ -5,7 +5,7 @@ Unit tests for data models.
 import pytest
 from datetime import datetime
 
-from debate_engine.models import (
+from src.models import (
     AgentRole,
     ArgumentStrength,
     DebateQuestion,

@@ -34,7 +34,7 @@ The result: deeper analysis, explicit trade-offs, and better decisions.
 
 ```bash
 # Clone the repository
-git clone https://github.com/akercito-AIcoder/debate-engine.git
+git clone https://gitlab.com/akercito/debate-engine.git
 cd debate-engine
 
 # Install dependencies

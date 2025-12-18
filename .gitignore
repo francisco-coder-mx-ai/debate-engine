@@ -73,3 +73,6 @@ Thumbs.db
 # Project specific
 *.log
 debate_results/
+
+# Excluded from repo
+docs/

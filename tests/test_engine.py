@@ -9,8 +9,8 @@ import pytest
 import os
 import asyncio
 
-from debate_engine import DebateEngine, Config
-from debate_engine.models import DebateConfig, DebateResult
+from src import DebateEngine, Config
+from src.models import DebateConfig, DebateResult
 
 
 def has_api_key():
